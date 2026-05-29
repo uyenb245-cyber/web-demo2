@@ -1,0 +1,91 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id         String   @id
+  full_name  String
+  email      String   @unique
+  password   String
+  role       String
+  created_at DateTime @default(now())
+  status     String   @default("active")
+}
+
+model Category {
+  id            String @id
+  category_name String
+}
+
+model Book {
+  id            String   @id
+  title         String
+  author        String
+  category_id   String
+  quantity      Int
+  image         String
+  description   String
+  created_at    DateTime @default(now())
+  floor         String?
+  row           String?
+  shelf         String?
+  position_code String?
+}
+
+model BorrowRequest {
+  id                 String   @id
+  user_id            String
+  book_id            String
+  borrow_date        String
+  return_date        String
+  due_date           String?
+  actual_return_date String?
+  overdue_days       Int      @default(0)
+  fine_amount        Float    @default(0.0)
+  fine_status        String   @default("none")
+  status             String
+  created_at         DateTime @default(now())
+}
+
+model Favorite {
+  id      String @id
+  user_id String
+  book_id String
+}
+
+model Notification {
+  id         String   @id
+  user_id    String
+  message    String
+  is_read    Boolean  @default(false)
+  created_at DateTime @default(now())
+}
+
+model Announcement {
+  id         String   @id
+  title      String
+  content    String
+  created_at DateTime @default(now())
+}
+
+model SystemSetting {
+  key   String @id
+  value String
+}
+
+model ActivityLog {
+  id         String   @id
+  user_id    String
+  user_name  String
+  user_email String
+  user_role  String
+  action     String
+  details    String
+  created_at DateTime @default(now())
+}
